@@ -26,7 +26,7 @@
 
   <main class="wrap policy">
     <h1>Support</h1>
-    <p class="meta">Baby Monitor for Android · version 0.7.0</p>
+    <p class="meta">Baby Monitor for Android · version 0.8.0</p>
 
     <p>
       The first build is being prepared for Google Play. These are the questions the
@@ -50,6 +50,25 @@
           Android requires a visible notification for any app that keeps the
           microphone open in the background. Without it the system would stop the
           monitor. The notification also has a Stop button.
+        </p>
+      </details>
+
+      <details>
+        <summary>Why doesn't the monitor phone ring?</summary>
+        <p>
+          Because the call <em>is</em> the alert. When the noise crosses your level, the monitor
+          phone places a call to the number you set and does not play an alarm ringtone of its own.
+          If <strong>Vibrate</strong> is on, it will buzz. The phone you are calling rings normally.
+          Monitoring cannot start until you have entered a valid number.
+        </p>
+      </details>
+
+      <details>
+        <summary>What is the 15-second countdown after Start?</summary>
+        <p>
+          It is a head start so you can put the phone down and leave the room without your own noise
+          triggering a call. The level meter is live during the countdown, but detection is not
+          armed until it reaches zero. The ongoing notification shows the same countdown.
         </p>
       </details>
 
@@ -100,7 +119,9 @@
           open <strong>Watch</strong> on the second phone and pick the room. The phones
           connect to each other directly, with no account, no pairing code and no cloud.
           Audio is always shared; video is optional and the camera runs only while someone
-          is watching. Guest networks and routers that isolate devices will block it.
+          is watching. Press <strong>Full screen</strong> to fill the display, or press Home to keep
+          the video in a floating window over other apps. Guest networks and routers that isolate
+          devices will block it.
         </p>
       </details>
 
@@ -131,8 +152,8 @@
 
     <h2>Report a problem</h2>
     <p>
-      Include your phone model, Android version, and what the alert did (rang, showed a
-      notification, opened the dialer, or nothing). Do not send a recording of your
+      Include your phone model, Android version, and what the alert did (placed a call,
+      showed a notification, opened the dialer, or nothing). Do not send a recording of your
       room — the app does not create one, and we do not want one.
     </p>
     <p><a class="btn primary" href="mailto:brian@dabotap.com?subject=Dabotap%20Monitor%20support">Email support</a></p>
