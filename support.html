@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support — Baby Monitor</title>
-  <meta name="description" content="Help with Baby Monitor: why Android shows a notification, how the noise level works, and what to do when an alert does not call.">
+  <meta name="description" content="Help with Baby Monitor: why Android shows a notification, how the noise level works, how split view and the laptop app behave, and what to do when an alert does not call.">
   <meta name="theme-color" content="#0B1522">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -18,7 +18,8 @@
       </a>
       <nav class="links" aria-label="Primary">
         <a href="index.html#how">How it works</a>
-        <a href="support.html">Support</a>
+        <a href="laptop.html">Laptop</a>
+        <a href="support.html" class="nav-support">Support</a>
         <a href="privacy.html">Privacy</a>
       </nav>
     </div>
@@ -26,11 +27,11 @@
 
   <main class="wrap policy">
     <h1>Support</h1>
-    <p class="meta">Baby Monitor for Android · version 0.8.0</p>
+    <p class="meta">Baby Monitor for Android · version 0.9.0 · <a href="https://play.google.com/store/apps/details?id=com.dabotap.monitor" target="_blank" rel="noopener">Google Play</a> · <a href="laptop.html">Laptop app</a></p>
 
     <p>
-      The first build is being prepared for Google Play. These are the questions the
-      prototype is designed to answer — and the limits you should know before you
+      Baby Monitor is available on Google Play, with a laptop app for Ubuntu. These are the
+      questions the app is designed to answer — and the limits you should know before you
       trust it overnight.
     </p>
 
@@ -59,7 +60,22 @@
           Because the call <em>is</em> the alert. When the noise crosses your level, the monitor
           phone places a call to the number you set and does not play an alarm ringtone of its own.
           If <strong>Vibrate</strong> is on, it will buzz. The phone you are calling rings normally.
-          Monitoring cannot start until you have entered a valid number.
+          With Live view on, a trigger also lets the laptop app ring. The Android watch screen does
+          not play an alert sound.
+        </p>
+      </details>
+
+      <details>
+        <summary>Can I monitor without a phone number?</summary>
+        <p>
+          Yes, if you turn on <strong>Live view</strong>. Start is allowed when either a valid
+          number is set or Live view is on. With no number, a trigger places no call; the alert
+          rings on a connected laptop viewer with <strong>Alerts</strong> on — a chime and a desktop
+          notification — while the monitor phone keeps its own silent alert notification. The Android
+          watch screen does not ring. Keep the laptop app running and on the same Wi-Fi for those
+          alerts. If neither a valid number nor Live view is set, Start stays unavailable and the app
+          says why. Removing your number while monitoring with Live view off leaves no alert path; the
+          app warns you, and the next trigger will stop the monitor.
         </p>
       </details>
 
@@ -86,10 +102,12 @@
       <details>
         <summary>The alert appeared but no call was placed.</summary>
         <p>
-          Check three things: the phone number is valid and includes the country code;
-          the Phone permission is allowed; and the app has full-screen alert access
-          (Android 14+). If calling permission is missing, the alert opens the dialer
-          with the number filled in — tap the call button there.
+          First check whether you set a number. With no valid number, no call is placed by design:
+          that is the viewer-alert path, and the alert rings on a connected laptop viewer with
+          <strong>Alerts</strong> on. If a number is set, check three things: the number is valid
+          and includes the country code; the Phone permission is allowed; and the app has
+          full-screen alert access (Android 14+). If calling permission is missing, the alert opens
+          the dialer with the number filled in — tap the call button there.
         </p>
       </details>
 
@@ -106,22 +124,37 @@
       <details>
         <summary>Does it need internet?</summary>
         <p>
-          The monitor, alert and call work offline. Only optional remote photos need
-          internet, through your own Tailscale network. The
-          call itself uses your mobile network, as any call does.
+          The monitor, alert and call work without an internet connection, and Live view stays on
+          your Wi-Fi. Only optional remote photos need internet, through your own Tailscale
+          network. The call itself uses your mobile network, as any call does. Downloading and
+          installing the laptop app needs internet; after that, the app itself makes no internet
+          requests in normal operation.
         </p>
       </details>
 
       <details>
-        <summary>Can I watch from another phone?</summary>
+        <summary>Can I watch from another phone or a laptop?</summary>
         <p>
-          Yes, on the same Wi-Fi. Turn on <strong>Live view</strong> on the monitor phone,
-          open <strong>Watch</strong> on the second phone and pick the room. The phones
-          connect to each other directly, with no account, no pairing code and no cloud.
-          Audio is always shared; video is optional and the camera runs only while someone
-          is watching. Press <strong>Full screen</strong> to fill the display, or press Home to keep
-          the video in a floating window over other apps. Guest networks and routers that isolate
-          devices will block it.
+          Yes, on the same Wi-Fi. Turn on <strong>Live view</strong> on the monitor phone, then
+          open <strong>Watch</strong> on another phone or the Ubuntu laptop app and pick the room.
+          Pin up to three cameras; choose <strong>Equal</strong> or <strong>Featured</strong>; let
+          <strong>Auto audio</strong> follow the loudest room. The devices connect to each other
+          directly, with no account, no pairing code and no cloud. Audio is always shared; video is
+          optional and the camera runs only while someone is watching. The laptop app can also share
+          its own webcam as a camera source. On Android, press <strong>Full screen</strong> to fill
+          the display, or press Home to keep the video in a floating window over other apps. Guest
+          networks and routers that isolate devices will block it.
+          <a href="laptop.html">More about the laptop app</a>.
+        </p>
+      </details>
+
+      <details>
+        <summary>How do I install the laptop app?</summary>
+        <p>
+          Download the AppImage or the .deb from <a href="laptop.html#download">the laptop page</a>.
+          It needs Ubuntu 22.04+ on 64-bit x86_64. Windows is planned for a later release; there is
+          no macOS build. The laptop app is a viewer and a webcam source; the Android app is still
+          the monitor. Remote photos remain Android-only.
         </p>
       </details>
 
@@ -138,23 +171,26 @@
         <p>
           Open the app and press <strong>Stop monitoring</strong>, or use the Stop action
           on the ongoing notification. Uninstalling also stops it and deletes the
-          number and settings.
+          number and settings. On the laptop, press <strong>Stop sharing</strong> to release the
+          webcam and microphone, and quit the app to stop watching.
         </p>
       </details>
     </div>
 
-    <h2 id="early-access">Launch note</h2>
+    <h2 id="get-the-app">Get the app</h2>
     <p>
-      To be told when the Google Play listing is live, email
-      <a href="mailto:brian@dabotap.com?subject=Dabotap%20Monitor%20launch%20note">brian@dabotap.com</a>
-      with “Baby Monitor launch” in the subject. There is no mailing list and no tracking.
+      Baby Monitor for Android is on
+      <a href="https://play.google.com/store/apps/details?id=com.dabotap.monitor" target="_blank" rel="noopener">Google Play</a>.
+      The laptop app for Ubuntu is on the <a href="laptop.html">laptop page</a>, with AppImage and
+      .deb downloads. Version 0.9.0 is the new release; Google Play availability can lag behind it.
     </p>
 
     <h2>Report a problem</h2>
     <p>
-      Include your phone model, Android version, and what the alert did (placed a call,
-      showed a notification, opened the dialer, or nothing). Do not send a recording of your
-      room — the app does not create one, and we do not want one.
+      Include which device you are using (Android phone model and version, or laptop and Ubuntu
+      version), the app version, and what the alert did (placed a call, rang on the laptop, showed
+      a notification, opened the dialer, or nothing). Do not send a recording of your room — the
+      app does not create one, and we do not want one.
     </p>
     <p><a class="btn primary" href="mailto:brian@dabotap.com?subject=Dabotap%20Monitor%20support">Email support</a></p>
   </main>
@@ -162,7 +198,7 @@
   <footer class="site">
     <div class="wrap footer-row">
       <span>© 2026 Dabotap. Baby Monitor is an aid, not a medical device.</span>
-      <span><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></span>
+      <span><a href="index.html">Home</a> · <a href="laptop.html">Laptop app</a> · <a href="privacy.html">Privacy</a></span>
     </div>
   </footer>
 </body>

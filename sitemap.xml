@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://monitor.dabotap.com/laptop.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://monitor.dabotap.com/privacy.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>

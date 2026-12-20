@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy policy — Baby Monitor</title>
-  <meta name="description" content="How Baby Monitor handles microphone audio, optional local-network live view, remote photos over your own Tailscale network, and the phone number you set: never recorded, never uploaded.">
+  <meta name="description" content="How Baby Monitor handles microphone audio, optional local-network live view and the Ubuntu laptop app, remote photos over your own Tailscale network, and the phone number you set: never recorded, never uploaded.">
   <meta name="theme-color" content="#0B1522">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -18,7 +18,8 @@
       </a>
       <nav class="links" aria-label="Primary">
         <a href="index.html#how">How it works</a>
-        <a href="support.html">Support</a>
+        <a href="laptop.html">Laptop</a>
+        <a href="support.html" class="nav-support">Support</a>
         <a href="privacy.html">Privacy</a>
       </nav>
     </div>
@@ -26,84 +27,140 @@
 
   <main class="wrap policy">
     <h1>Privacy policy</h1>
-    <p class="meta">Baby Monitor for Android · Effective 12 November 2026 · Version 2.0</p>
+    <p class="meta">Baby Monitor for Android and Ubuntu · Effective 20 December 2026 · Version 2.1</p>
 
     <p>
-      Baby Monitor (“the app”, “we”, “us”) is a noise monitor for Android,
-      published by Dabotap. This policy explains what the app does with your
-      information. The short version: <strong>the app listens, decides, and calls —
-      all on your phone. Audio is never recorded and never reaches us. If you turn on
-      Live view, the room’s audio and (optionally) video go directly to another device
-      on your own Wi-Fi. If you turn on Remote photos, a single photo at a time can be
-      requested by the phone you paired, over your own Tailscale network. We never
-      receive your audio, video or photos. There are no ads, no advertising SDK and
-      no tracking.</strong>
+      Baby Monitor (“the app”, “we”, “us”) is a noise monitor for Android, published by
+      Dabotap, with a free laptop app for Ubuntu. This policy explains what the apps do
+      with your information. The short version: <strong>the phone listens and decides
+      on-device. If you set a number, the phone calls it; alerts can also ring on a laptop
+      viewer you choose on your own Wi-Fi. Audio is never recorded and never reaches us. If you
+      turn on Live view, the room’s audio and (optionally) video go directly to the viewers
+      you choose on your own Wi-Fi — a phone, or the laptop app. If you turn on Remote
+      photos, a single photo at a time can be requested by the phone you paired, over your
+      own Tailscale network; remote photos are Android-only. The laptop app can also share
+      its own webcam and optional microphone, directly, on the same Wi-Fi. We never receive
+      your audio, video or photos. There are no ads, no advertising SDK and no tracking.</strong>
     </p>
 
     <h2>1. Who we are</h2>
     <p>
       Dabotap, Nairobi, Kenya. Contact for privacy questions:
       <a href="mailto:brian@dabotap.com">brian@dabotap.com</a>.
-      The app is distributed through Google Play under the package name
-      <code>com.dabotap.monitor</code>.
+      The Android app is distributed through Google Play under the package name
+      <code>com.dabotap.monitor</code>. The laptop app for Ubuntu is distributed separately
+      as a download from this site, with installers hosted in the public monitor-site
+      GitHub Releases. It is not part of the Google Play listing.
     </p>
 
     <h2>2. What the app does</h2>
     <p>
-      The app keeps the phone’s microphone open while you have monitoring turned on.
-      It converts short audio frames into a loudness reading, compares that reading
-      with the threshold you chose, and — when the threshold is crossed for long
-      enough — shows an alert and can place a phone call to the number you entered.
+      The Android app keeps the phone’s microphone open while you have monitoring turned
+      on. It converts short audio frames into a loudness reading, compares that reading
+      with the threshold you chose, and — when the threshold is crossed for long enough —
+      shows an alert and, if you entered a valid number, places a phone call to it. It also
+      sends a small alert message over the local connection so a connected viewer can
+      respond (see <strong>Alerts</strong> below).
     </p>
     <p>
-      <strong>Live view</strong> is an optional second screen. When you turn it on, this
-      phone advertises itself on the local network and a second phone running the same
-      app can find it and watch or listen. Only devices on the same Wi-Fi can connect,
-      and the connection is direct: there is no relay server, no account and no
-      internet upload.
+      <strong>Live view</strong> is the optional local viewing feature. When you turn it
+      on, this phone advertises itself on the local network. Another phone running the
+      app, or the laptop app, can find it and watch or listen; up to three cameras can be
+      pinned at once on one viewing device. Only devices on the same Wi-Fi can connect,
+      and the connection is direct: there is no relay server, no account and no internet
+      upload.
     </p>
     <p>
-      <strong>Remote photos</strong> is a separate, optional away-from-home feature.
-      When you turn it on and pair one phone, that phone can ask this camera for a
-      single photo over your own Tailscale network. It is photos only: there is no
-      remote live video or audio. Dabotap runs no relay and receives no copy.
+      <strong>The laptop app</strong> is a free app for Ubuntu (Windows is planned for a
+      later release; there is no macOS build). It is a viewer and a camera source, not a
+      server or relay. It finds phones and other laptops on the same Wi-Fi and connects to
+      them directly. It can share this laptop’s webcam and, optionally, its microphone
+      with the same local viewers. Its media, level readings and alert messages do not
+      pass through Dabotap or monitor.dabotap.com.
     </p>
     <p>
-      <strong>There are no ads.</strong> The app has no advertising SDK, no advertising
-      ID and no consent form. The only internet access is the optional remote-photo
-      request over the network you supply (Tailscale).
+      <strong>Alerts are local.</strong> When the noise threshold is crossed, the monitor
+      phone shows an alert and, if you set a number, calls it. The same event can reach
+      connected viewers: a laptop viewer with Alerts on plays a ringing chime and shows a
+      desktop notification naming the camera. The laptop never places calls, and the
+      Android viewer does not play an alert sound. With no number set, monitoring can
+      still run when Live view is on: the call is skipped, and a connected laptop viewer
+      with Alerts on rings instead (see section 4).
+    </p>
+    <p>
+      <strong>Remote photos</strong> is a separate, optional away-from-home feature on
+      Android. When you turn it on and pair one phone, that phone can ask this camera for
+      a single photo over your own Tailscale network. It is photos only: there is no
+      remote live video or audio. Dabotap runs no relay and receives no copy. The laptop
+      app does not include remote photos in this release.
+    </p>
+    <p>
+      <strong>There are no ads.</strong> The apps have no advertising SDK, no advertising
+      ID and no consent form. The Android app’s only internet access is the optional
+      remote-photo request over the network you supply (Tailscale). The laptop app makes
+      no internet requests in normal operation: downloading and installing it uses the
+      internet, and its media and alerts stay on your Wi-Fi. This site is used for the
+      download and these notes only; nothing on it sees your media.
     </p>
 
-    <h2>3. Audio, video, Live view and Remote photos</h2>
+    <h2>3. Audio, video, Live view, the laptop app and Remote photos</h2>
     <ul>
       <li><strong>We do not record audio or video.</strong> No audio file, clip, frame or buffer is written to storage, and there is no recording feature.</li>
       <li><strong>Audio is processed in memory</strong> long enough to calculate a loudness value (dBFS), then discarded.</li>
       <li><strong>The microphone is used only while monitoring is on.</strong> When you press Stop, or Android stops the service, the microphone is released.</li>
-      <li><strong>Live view is local only.</strong> If you turn it on, the microphone track — and the camera while a viewer is connected — is sent directly to the other device on your Wi-Fi, encrypted in transit. The audio and video never pass through a Dabotap server, a cloud service or the internet.</li>
+      <li><strong>Live view is local only.</strong> If you turn it on, the microphone track — and the camera while a viewer is connected — is sent directly to the viewer devices you allow on your Wi-Fi (another phone running the app, or the laptop app), encrypted in transit. Up to three feeds can be pinned at once on one viewer. The audio and video never pass through a Dabotap server, a cloud service or the internet.</li>
       <li><strong>The camera is used only while someone is watching.</strong> The camera starts when a viewer connects and stops when the last one leaves. It is released with the service.</li>
       <li><strong>Live view is off by default</strong> and is not needed for the noise monitor, the alert or the call.</li>
-      <li><strong>Remote photos are photos only.</strong> Each request opens the camera for one capture, returns one JPEG to the paired phone, and closes the camera. No photo is written to storage by the app, and no photo is sent to Dabotap. The camera will not take a photo while a live viewer is using it.</li>
+      <li><strong>The laptop app is a local client.</strong> It is a viewer and a camera source, not a server or relay. It connects directly to phones and other laptops on the same Wi-Fi, and it has no account, no telemetry and no Dabotap server. Nothing you watch, hear or share through it passes through us.</li>
+      <li><strong>The laptop shares its camera only while you are sharing.</strong> Sharing is off until you turn on <strong>Share this laptop’s webcam</strong>. Capture starts only while you are sharing, a preview and a viewer count are shown, and <strong>Stop sharing</strong> releases the camera. The laptop’s microphone is optional and is shared only if you turn it on.</li>
+      <li><strong>Level readings and alert hints stay local.</strong> While you are watching, sources send small messages over the direct local connection: a loudness reading (dBFS) for the auto-audio choice, and an alert hint when a monitor triggers. Viewers use them to follow the loudest room and to ring. They are not sent to Dabotap and are not stored by us.</li>
+      <li><strong>Alerts ring on the laptop, not the phone.</strong> A trigger on the monitor phone places a call only when a valid number is set. The laptop can ring and show a desktop notification; it never places calls. The Android watch screen does not play an alert sound.</li>
+      <li><strong>Remote photos are photos only, and Android-only.</strong> Each request opens the camera for one capture, returns one JPEG to the paired phone, and closes the camera. No photo is written to storage by the app, and no photo is sent to Dabotap. The camera will not take a photo while a live viewer is using it. The laptop app does not include remote photos in this release.</li>
       <li><strong>Remote photos are off by default.</strong> They need the free Tailscale app on both phones. Tailscale carries the encrypted traffic between your devices; Dabotap is not part of that network.</li>
       <li><strong>Pairing is a code you can revoke.</strong> The camera shows a QR code containing its tailnet address and a long random token. The token is stored encrypted on both phones. <strong>New code</strong> invalidates the old pairing; <strong>Forget this camera</strong> removes it from the viewer.</li>
     </ul>
 
     <h2>4. The phone number you enter</h2>
     <p>
-      The number is stored in the app’s private storage on your phone. It is used for
-      one purpose: to place the call you asked for when an alert fires. It is not sent
-      to us, sold, or shared with anyone. If you never enter a number, the alert still
-      works; it simply cannot call.
+      The number is stored in the app’s private storage on your phone. It is used for one
+      purpose: to place the call you asked for when an alert fires. It is not sent to us,
+      sold, or shared with anyone.
+    </p>
+    <p>
+      The number is required to place a call, not to start monitoring. Start is allowed
+      when either a valid number is set or Live view is on. With no valid number and Live
+      view on, a trigger skips the call; the alert still fires locally, connected laptop
+      viewers with Alerts on ring, and the monitor phone keeps its silent alert
+      notification while monitoring continues. If you set a valid number, both the call
+      and the viewer alert can fire. If neither a valid number nor Live view is available,
+      Start is unavailable and the app says why. Laptop alerts never require a phone
+      number. Removing a valid number while monitoring is running does not silently stop
+      the monitor: with Live view on it switches to viewer alerts and says no call will be
+      placed; with Live view off the app warns that there is no alert path and that a
+      trigger will stop the monitor.
     </p>
 
     <h2>5. Settings and event history</h2>
     <p>
-      The app stores your threshold, hold time, cooldown and vibrate
-      preferences, plus the last alert time and whether monitoring was on. This is
-      local app data, visible only to the app (and to someone with access to your
-      unlocked device or a device backup, if you enable one).
+      The app stores your threshold, hold time, cooldown and vibrate preferences, plus
+      the last alert time and whether monitoring was on. On a device you use to watch, it
+      also stores viewer preferences: pinned cameras, the local names you give them, the
+      chosen layout and whether auto audio is on. These are local app data, visible only
+      to the app (and to someone with access to your unlocked device or a device backup,
+      if you enable one).
+    </p>
+    <p>
+      The laptop app stores its pinned cameras and local names, layout, auto-audio and
+      alert preferences, its chosen display name, and a random source ID used to
+      advertise its webcam when sharing. These stay on that laptop. The laptop’s camera
+      and microphone are used only while you share them.
     </p>
 
     <h2>6. Permissions and why they exist</h2>
+    <p>
+      Split view and the laptop client add no new Android permissions. The laptop is a
+      separate Ubuntu application and is not part of the Play bundle.
+    </p>
     <table>
       <thead><tr><th>Permission</th><th>Why</th></tr></thead>
       <tbody>
@@ -119,24 +176,34 @@
         <tr><td>Internet</td><td>Only for Remote photos: one authenticated request to the camera over your own Tailscale network. There is no ad traffic and no Dabotap server.</td></tr>
       </tbody>
     </table>
+    <p>
+      On the laptop, Ubuntu controls access to the camera and microphone. The app asks
+      for the camera only when you start sharing it, and for the microphone only if you
+      choose to share its audio. Desktop notifications are drawn by your operating
+      system. These are local controls on your own device, not permissions granted to
+      Dabotap.
+    </p>
 
     <h2>7. What we do not collect</h2>
     <ul>
       <li>No account, name, email or password.</li>
-      <li>No analytics or crash-reporting SDK of our own.</li>
+      <li>No analytics or crash-reporting SDK of our own; the laptop app has no telemetry.</li>
       <li>No audio, transcripts or recordings.</li>
-      <li>No account, contacts, calendar or files.</li>
-      <li>No audio, video or photo uploaded to us: Live view is a direct connection between two devices on your Wi-Fi, and remote photos travel directly between your two phones over your Tailscale network.</li>
-      <li>No advertising ID, ad data, tracking or profiling: the app contains no advertising or analytics SDK.</li>
+      <li>No contacts, calendar or files.</li>
+      <li>No audio, video or photo uploaded to us: Live view is a direct connection between your devices on your Wi-Fi, and remote photos travel directly between your two phones over your Tailscale network. The laptop app uses no Dabotap server.</li>
+      <li>No advertising ID, ad data, tracking or profiling: the apps contain no advertising or analytics SDK.</li>
     </ul>
 
     <h2>8. Sharing</h2>
     <p>
-      We do not receive or share your audio, number, settings or photos. If you turn
-      on Remote photos, the photo goes to the phone you paired through
-      <strong>Tailscale</strong>, a third-party private network you install and sign
-      into. Tailscale carries the encrypted traffic and may process connection
-      metadata (which of your devices connected, when, and how much data) under
+      We do not receive or share your audio, video, number, settings or photos. Live
+      streams, level readings and alert hints go only to the viewers you allow on your
+      own Wi-Fi (another phone running the app, or the laptop app you run). The laptop
+      app is your own client: it connects directly to your cameras. If you turn on Remote
+      photos, the photo goes to the phone you paired through <strong>Tailscale</strong>, a
+      third-party private network you install and sign into. Tailscale carries the
+      encrypted traffic and may process connection metadata (which of your devices
+      connected, when, and how much data) under
       <a href="https://tailscale.com/privacy-policy">Tailscale’s privacy policy</a>;
       it cannot read the photo, and Dabotap receives nothing. Google Play processes
       install and crash information under its own policy. That is between you and
@@ -148,41 +215,58 @@
       Your settings and number remain on your phone until you change them, clear the
       app’s storage, or uninstall the app. Uninstalling removes the app’s private
       storage. We hold no copy to delete. Live view streams exist only for the moment
-      they are watched: nothing is stored by the app, and we never receive a copy.
-      Remote photos are held in memory only for the HTTP response: the app writes no
-      photo to disk and keeps no history, and we never receive a copy.
+      they are watched: nothing is stored by the app, and we never receive a copy. Alert
+      events are delivered at the moment they fire and are not sent to us; if your
+      desktop keeps a notification history, that stays on your device.
+    </p>
+    <p>
+      The laptop app’s pins and preferences stay on that laptop until you change them or
+      uninstall the app. Remote photos are held in memory only for the HTTP response:
+      the app writes no photo to disk and keeps no history, and we never receive a copy.
     </p>
 
     <h2>10. Security</h2>
     <p>
-      Data stays inside the app’s sandbox. The best protection is your device lock and
-      keeping Android up to date. A call placed by the app goes through your phone’s
-      normal telephony stack and your mobile carrier, which have their own policies.
-      Remote-photo pairing tokens are stored with a key held by Android Keystore, and
-      the camera endpoint requires that token and accepts only local-network or tailnet
-      peers. Photos are carried by WireGuard (Tailscale) rather than plain internet, so
-      the app allows cleartext HTTP only inside that tunnel.
+      Data stays inside the app’s sandbox on Android. The best protection is your device
+      lock and keeping Android up to date. Live streams between phones and the laptop
+      app are direct, encrypted WebRTC (DTLS-SRTP), with no relay; level readings and
+      alert messages travel over the same direct local connection. Laptop camera and
+      microphone capture starts only while you are sharing and stops when you press Stop.
+      On the laptop, keep Ubuntu and the app up to date and use a device lock.
+    </p>
+    <p>
+      A call placed by the app goes through your phone’s normal telephony stack and your
+      mobile carrier, which have their own policies. Remote-photo pairing tokens are
+      stored with a key held by Android Keystore, and the camera endpoint requires that
+      token and accepts only local-network or tailnet peers. Photos are carried by
+      WireGuard (Tailscale) rather than plain internet, so the app allows cleartext HTTP
+      only inside that tunnel.
     </p>
 
     <h2>11. Children</h2>
     <p>
       Baby Monitor is intended for adults (18+). It is not directed
       to children and does not knowingly collect any information from children. The
-      app does not record audio; it only measures loudness in the room.
+      apps do not record audio or video. The monitor measures loudness in the room; when
+      you turn on Live view or share the laptop’s camera, live audio and video go only
+      to your own viewers.
     </p>
 
     <h2>12. Your choices</h2>
     <ul>
       <li>Stop monitoring at any time from the app or its notification.</li>
-      <li>Revoke microphone, phone or notification access in Android Settings.</li>
+      <li>Revoke microphone, phone or notification access in Android Settings; on the laptop, revoke camera or microphone access in Ubuntu’s settings.</li>
       <li>Clear the app’s storage or uninstall it to delete the number and settings.</li>
       <li>Turn Live view off, or press Stop while watching, to end a local stream immediately.</li>
+      <li>Turn off <strong>Share this laptop’s webcam</strong> or press <strong>Stop sharing</strong> to release the laptop camera and microphone.</li>
+      <li>Turn off <strong>Alerts</strong> in the laptop app to stop its chime and desktop notifications for future alerts.</li>
+      <li>Remove a pinned camera from a viewer to stop watching that source.</li>
       <li>Turn Remote photos off, or press <strong>New code</strong> on the camera phone, to revoke the paired phone; press <strong>Forget this camera</strong> on the viewer to remove your half.</li>
     </ul>
 
     <h2>13. Changes</h2>
     <p>
-      If the app’s data practices change, this page and the in-app information will be
+      If the apps’ data practices change, this page and the in-app information will be
       updated before the change ships, and the effective date above will move. The
       current version will always be at
       <a href="https://monitor.dabotap.com/privacy.html">monitor.dabotap.com/privacy</a>.
@@ -202,7 +286,7 @@
   <footer class="site">
     <div class="wrap footer-row">
       <span>© 2026 Dabotap. Baby Monitor is an aid, not a medical device.</span>
-      <span><a href="index.html">Home</a> · <a href="support.html">Support</a></span>
+      <span><a href="index.html">Home</a> · <a href="laptop.html">Laptop app</a> · <a href="support.html">Support</a></span>
     </div>
   </footer>
 </body>

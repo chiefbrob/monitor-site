@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Baby Monitor — any noise, one call</title>
-  <meta name="description" content="Baby Monitor is an Android noise monitor. Set a level; this phone listens and calls your number when the room gets loud. Optional live view on your Wi-Fi, and optional remote photos over your own Tailscale network — free, no ads, no account and no Dabotap server.">
+  <meta name="description" content="Baby Monitor is an Android noise monitor with a free Ubuntu laptop app. Set a level; this phone listens and calls your number when the room gets loud — or rings your laptop. Watch up to three cameras on your Wi-Fi, directly, with no account, no ads and no Dabotap server. Remote photos over your own Tailscale network stay Android-only and photo-only.">
   <meta name="theme-color" content="#0B1522">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <meta property="og:title" content="Baby Monitor">
-  <meta property="og:description" content="Any noise. One call. A free, ad-free Android baby monitor with an optional second screen on your own Wi-Fi, and remote photos over your own Tailscale network.">
+  <meta property="og:description" content="Any noise. One call — or a ring on your laptop. A free, ad-free Android baby monitor with up to three live cameras on your Wi-Fi, an Ubuntu laptop app, and remote photos over your own Tailscale network.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://monitor.dabotap.com/">
 </head>
@@ -22,7 +22,8 @@
       </a>
       <nav class="links" aria-label="Primary">
         <a href="#how">How it works</a>
-        <a href="support.html">Support</a>
+        <a href="laptop.html">Laptop</a>
+        <a href="support.html" class="nav-support">Support</a>
         <a href="privacy.html">Privacy</a>
       </nav>
     </div>
@@ -31,12 +32,12 @@
   <main>
     <div class="wrap hero">
       <div>
-        <span class="eyebrow"><span class="dot"></span> Android · noise monitor</span>
+        <span class="eyebrow"><span class="dot"></span> Android + Ubuntu · noise monitor</span>
         <h1>Any noise.<br><em>One call.</em></h1>
-        <p class="lede">Set a level. This phone listens, then calls your number.</p>
+        <p class="lede">Set a level. This phone listens. When the room gets loud, it calls your number — or rings the laptop app while it is watching.</p>
         <div class="actions">
-          <a class="btn primary" href="mailto:brian@dabotap.com?subject=Baby Monitor%20launch%20note">Get launch note</a>
-          <a class="btn ghost" href="#how">How it works</a>
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.dabotap.monitor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 3.6v16.8c0 .5.6.8 1 .5l11.6-8.4c.4-.3.4-.8 0-1.1L6 3.1c-.4-.3-1 0-1 .5z"/></svg>Get it on Google Play</a>
+          <a class="btn ghost" href="laptop.html">Laptop app for Ubuntu</a>
         </div>
         <p class="fineprint">Your room, your network. Free, no ads. No account.</p>
       </div>
@@ -58,12 +59,12 @@
             <p>Whisper to max. Or let Learn room set it.</p>
           </article>
           <article class="card">
-            <h3>Add your number</h3>
-            <p>This phone calls it when noise crosses the line. No alarm sound.</p>
+            <h3>Add a number, or use Live view</h3>
+            <p>This phone calls your number when noise crosses the line. No number? Start with Live view on; no call is placed and the alert rings on a connected laptop viewer. No alarm sound on the monitor phone.</p>
           </article>
           <article class="card">
             <h3>Start listening</h3>
-            <p>A 15-second head start lets you leave the room. Then it calls you when it hears noise.</p>
+            <p>A 15-second head start lets you leave the room. Then it calls — or rings — when it hears noise.</p>
           </article>
         </div>
       </div>
@@ -96,24 +97,52 @@
     <section id="live-view">
       <div class="wrap">
         <div class="section-head">
-          <h2>A second screen, same Wi-Fi.</h2>
-          <p>Turn it on and watch from the other phone. No pairing, no cloud.</p>
+          <h2>A second screen — or three.</h2>
+          <p>Turn it on and watch from another phone or the laptop app. No pairing, no cloud.</p>
         </div>
         <div class="grid">
           <article class="card">
             <h3>No account</h3>
-            <p>The phones find each other on your network. Nothing to sign up for.</p>
+            <p>The phones and laptop find each other on your network. Nothing to sign up for.</p>
           </article>
           <article class="card">
             <h3>Direct, not relayed</h3>
-            <p>The stream goes phone to phone, encrypted. It never passes through our servers.</p>
+            <p>Every stream goes device to device, encrypted. It never passes through our servers.</p>
           </article>
           <article class="card">
-            <h3>Camera on demand</h3>
-            <p>Audio always. Video optional, and the camera runs only while someone is watching. Watch full screen or in a floating window.</p>
+            <h3>Up to three rooms</h3>
+            <p>Pin up to three cameras on a phone or the laptop. Equal grid or featured layout; audio follows the loudest room. Camera on demand, full screen or in a floating window.</p>
           </article>
         </div>
-        <p class="note mt-22"><strong>Same network only.</strong> Guest Wi-Fi and routers that isolate devices will block it.</p>
+        <p class="note mt-22"><strong>Same network only.</strong> Guest Wi-Fi and routers that isolate devices will block it. The camera runs only while someone is watching.</p>
+      </div>
+    </section>
+
+    <section id="laptop">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Three rooms on your laptop.</h2>
+          <p>The Ubuntu app watches, listens and rings when a monitor triggers.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <h3>Split view</h3>
+            <p>Up to three live feeds in one window. Equal tiles, or a featured feed with live thumbnails. Tap a tile to focus it; a speaker badge marks the feed you are hearing.</p>
+          </article>
+          <article class="card">
+            <h3>Follows the noise</h3>
+            <p>Auto audio hears which room is loudest and switches to it when it stays clearly louder. Or press Listen to pick a feed yourself and mute the rest.</p>
+          </article>
+          <article class="card">
+            <h3>Rings on your desktop</h3>
+            <p>A chime and a desktop notification name the camera — even with the app behind other windows. No phone number? This is the alert. The laptop never places calls.</p>
+          </article>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="laptop.html">Laptop app for Ubuntu</a>
+          <a class="btn ghost" href="laptop.html#download">Download 0.9.0</a>
+        </div>
+        <p class="note mt-22"><strong>Ubuntu now.</strong> Windows is planned for a later release; there is no macOS build. Only the download uses the internet — your feeds and alerts stay on your Wi-Fi. The laptop can also share its own webcam as a camera source.</p>
       </div>
     </section>
 
@@ -137,20 +166,21 @@
             <p>Install Tailscale on both phones. The photo goes phone to phone; we never receive it.</p>
           </article>
         </div>
-        <p class="note mt-22"><strong>Requires Tailscale.</strong> The free Tailscale app and an account are needed on both phones. There is no remote live stream and no stored photo.</p>
+        <p class="note mt-22"><strong>Requires Tailscale.</strong> The free Tailscale app and an account are needed on both phones. There is no remote live stream and no stored photo. Remote photos stay on Android in this release; the laptop app does not include them.</p>
       </div>
     </section>
 
-    <section id="early-access">
+    <section id="get-the-app">
       <div class="wrap">
         <div class="section-head">
-          <h2>Coming to Play.</h2>
-          <p>Ask for a note when it lands.</p>
+          <h2>Get it on Google Play.</h2>
+          <p>Free, no ads, no account. The laptop app for Ubuntu is on this site.</p>
         </div>
         <div class="actions">
-          <a class="btn primary" href="mailto:brian@dabotap.com?subject=Baby Monitor%20launch%20note">Email me</a>
+          <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.dabotap.monitor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 3.6v16.8c0 .5.6.8 1 .5l11.6-8.4c.4-.3.4-.8 0-1.1L6 3.1c-.4-.3-1 0-1 .5z"/></svg>Get it on Google Play</a>
+          <a class="btn ghost" href="laptop.html">Laptop app for Ubuntu</a>
         </div>
-        <p class="fineprint">Opens your mail app. No list, no tracking.</p>
+        <p class="fineprint">The Android app is available on Google Play. Version 0.9.0 is the new release; Google Play availability can lag behind it. The laptop app for Ubuntu is a separate download.</p>
       </div>
     </section>
   </main>
@@ -159,6 +189,7 @@
     <div class="wrap footer-row">
       <span>© 2026 Dabotap · Baby Monitor</span>
       <span>
+        <a href="laptop.html">Laptop app</a> ·
         <a href="fgs-camera.html">Camera demo</a> ·
         <a href="fgs-microphone.html">Microphone demo</a> ·
         <a href="privacy.html">Privacy</a> ·
