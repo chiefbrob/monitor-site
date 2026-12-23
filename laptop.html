@@ -181,25 +181,26 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Download for Ubuntu.</h2>
-          <p>Laptop app 0.9.0 · Ubuntu 22.04+ · 64-bit x86_64. Pick either format.</p>
+          <p>Laptop app 0.9.1 · Ubuntu 22.04+ · 64-bit x86_64. Pick either format.</p>
         </div>
         <div class="downloads">
           <article class="download">
             <span class="chip">AppImage</span>
-            <h3>baby-monitor-laptop-0.9.0-x86_64.AppImage</h3>
+            <h3>baby-monitor-laptop-0.9.1-x86_64.AppImage</h3>
             <p>Runs without installing. Make it executable and start it.</p>
-            <pre class="cmd"><code>chmod +x baby-monitor-laptop-0.9.0-x86_64.AppImage
-./baby-monitor-laptop-0.9.0-x86_64.AppImage</code></pre>
-            <a class="btn primary" href="https://github.com/chiefbrob/monitor-site/releases/download/laptop-v0.9.0/baby-monitor-laptop-0.9.0-x86_64.AppImage" target="_blank" rel="noopener">Download AppImage</a>
+            <pre class="cmd"><code>chmod +x baby-monitor-laptop-0.9.1-x86_64.AppImage
+./baby-monitor-laptop-0.9.1-x86_64.AppImage</code></pre>
+            <a class="btn primary" href="https://github.com/chiefbrob/monitor-site/releases/download/laptop-v0.9.1/baby-monitor-laptop-0.9.1-x86_64.AppImage" target="_blank" rel="noopener">Download AppImage</a>
           </article>
           <article class="download">
             <span class="chip">.deb</span>
-            <h3>baby-monitor-laptop-0.9.0-amd64.deb</h3>
+            <h3>baby-monitor-laptop-0.9.1-amd64.deb</h3>
             <p>Installs system-wide with Ubuntu's package manager.</p>
-            <pre class="cmd"><code>sudo apt install ./baby-monitor-laptop-0.9.0-amd64.deb</code></pre>
-            <a class="btn primary" href="https://github.com/chiefbrob/monitor-site/releases/download/laptop-v0.9.0/baby-monitor-laptop-0.9.0-amd64.deb" target="_blank" rel="noopener">Download .deb</a>
+            <pre class="cmd"><code>sudo apt install ./baby-monitor-laptop-0.9.1-amd64.deb</code></pre>
+            <a class="btn primary" href="https://github.com/chiefbrob/monitor-site/releases/download/laptop-v0.9.1/baby-monitor-laptop-0.9.1-amd64.deb" target="_blank" rel="noopener">Download .deb</a>
           </article>
         </div>
+        <p class="note mt-22"><strong>0.9.1 is a camera hotfix on Android.</strong> It fixes black video on Samsung Exynos phones (such as the Galaxy Note 9) and the black viewer tile on Android, so camera video now works both ways with this app. The Ubuntu app itself is otherwise unchanged from 0.9.0.</p>
         <p class="note mt-22"><strong>Only the download uses the internet.</strong> The laptop app makes no internet requests in normal operation: your video, audio and alerts stay on your Wi-Fi. The site is here for the download and these notes; it never sees your media.</p>
         <p class="fineprint">Both files are attached to the <a href="https://github.com/chiefbrob/monitor-site/releases" target="_blank" rel="noopener">monitor-site GitHub Releases</a> page. Windows is planned for a later release; there is no macOS build. If the AppImage will not start because FUSE is missing, install the FUSE 2 runtime (<code>libfuse2</code> on Ubuntu 22.04, <code>libfuse2t64</code> on 24.04) or run it with <code>--appimage-extract-and-run</code>; the .deb avoids this.</p>
       </div>
@@ -222,7 +223,7 @@
           </details>
           <details>
             <summary>Does it work on Windows or macOS?</summary>
-            <p>Ubuntu 22.04+ on 64-bit x86_64 is supported now. Windows is planned for a later release; there is no Windows build in 0.9.0. macOS is not a target and there is no macOS build.</p>
+            <p>Ubuntu 22.04+ on 64-bit x86_64 is supported now. Windows is planned for a later release; there is no Windows build in 0.9.1. macOS is not a target and there is no macOS build.</p>
           </details>
           <details>
             <summary>What happens if I don't set a phone number?</summary>
@@ -270,7 +271,7 @@
           <a class="btn primary" href="#download">Download for Ubuntu</a>
           <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.dabotap.monitor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M5 3.6v16.8c0 .5.6.8 1 .5l11.6-8.4c.4-.3.4-.8 0-1.1L6 3.1c-.4-.3-1 0-1 .5z"/></svg>Get it on Google Play</a>
         </div>
-        <p class="fineprint">Android: version 0.9.0 is the new release; Google Play availability can lag behind it. Remote photos stay Android-only, over your own Tailscale network, photos only. <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>
+        <p class="fineprint">Android: version 0.9.1 is the new release; Google Play availability can lag behind it. Remote photos stay Android-only, over your own Tailscale network, photos only. <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></p>
       </div>
     </section>
   </main>

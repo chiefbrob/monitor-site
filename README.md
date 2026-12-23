@@ -21,11 +21,11 @@ GitHub Pages, with a proxied Cloudflare CNAME for `monitor.dabotap.com` in front
 ## Laptop downloads
 
 The laptop app's source lives in the app repo (`desktop/`). Its installers are not stored in this
-site repo: they are attached to the public release `laptop-v0.9.0` in `chiefbrob/monitor-site`, and
+site repo: they are attached to the public release `laptop-v0.9.1` in `chiefbrob/monitor-site`, and
 `laptop.html` links straight to them:
 
-- `https://github.com/chiefbrob/monitor-site/releases/download/laptop-v0.9.0/baby-monitor-laptop-0.9.0-x86_64.AppImage`
-- `https://github.com/chiefbrob/monitor-site/releases/download/laptop-v0.9.0/baby-monitor-laptop-0.9.0-amd64.deb`
+- `https://github.com/chiefbrob/monitor-site/releases/download/laptop-v0.9.1/baby-monitor-laptop-0.9.1-x86_64.AppImage`
+- `https://github.com/chiefbrob/monitor-site/releases/download/laptop-v0.9.1/baby-monitor-laptop-0.9.1-amd64.deb`
 
 The release page is `https://github.com/chiefbrob/monitor-site/releases` and is the fallback link on
 the page. When the laptop version changes, update the two URLs, the release tag and the file names in
